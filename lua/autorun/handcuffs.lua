@@ -272,6 +272,7 @@ if SERVER then
 		ply:SetSlowWalkSpeed(ply.BeforeCuffedSlowWalk or 100)
 		
 		ply:EnterVehicle(veh)
+		Glide.SwitchSeat( ply, 2 )
 		
 		wep.HeldPlayer = nil
 		

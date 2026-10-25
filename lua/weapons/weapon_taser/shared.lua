@@ -50,7 +50,6 @@ sv_taser_stuntime = CreateConVar("sv_taser_stuntime", 7, {FCVAR_NOTIFY, FCVAR_AR
 -- List of immune jobs, won't apply outside darkrp
 local ImmuneJobs = {
 	TEAM_MAYOR,
-	TEAM_CHIEF
 }
 
 local TasedUsers = TasedUsers or {}

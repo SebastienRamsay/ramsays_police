@@ -324,6 +324,8 @@ if SERVER then
 		
 		local wep = net.ReadString()
 		local ammo = net.ReadInt(32)
+		local itemID = net.ReadInt(64)
+		local rarity = net.ReadString()
 		local officer = net.ReadEntity()
 		local victim = net.ReadEntity()
 		
@@ -334,6 +336,11 @@ if SERVER then
 			if IsValid(weapon) then
 			
 				weapon:SetClip1( ammo or 0)
+				if itemID > 0 and RInventory and RInventory.Util then
+					-- The confiscated gun came out of the victim's inventory, so the
+					-- officer's copy gets the same item id and rarity.
+					RInventory.Util.TagWeaponWithItem(officer, weapon, itemID, rarity)
+				end
 				
 			end
 			
@@ -389,7 +396,7 @@ if SERVER then
 		
 			for i, a in pairs(self:GetWeapons())do
 				
-				table.insert(self.SavedWeapons, {a:GetClass(), a:Clip1(), a:GetPrintName()})
+				table.insert(self.SavedWeapons, {a:GetClass(), a:Clip1(), a:GetPrintName(), tonumber(a.RItemID or 0), a:GetNWString("Rarity", "")})
 				
 			end
 			
@@ -508,6 +515,12 @@ if SERVER then
 				local wep = self:Give(class) or self:GetWeapon(class)
 				if IsValid(wep) then
 					wep:SetClip1(clip or 0)
+					-- Put the inventory item back on the weapon so the stat modifiers,
+					-- the rarity and the attachments survive the cuffing.
+					local itemID = tonumber(tabl[4])
+					if itemID and itemID > 0 and RInventory and RInventory.Util then
+						RInventory.Util.TagWeaponWithItem(self, wep, itemID, tabl[5])
+					end
 				end
 				
 			end
